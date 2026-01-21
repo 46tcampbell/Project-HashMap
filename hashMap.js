@@ -37,4 +37,41 @@ export class HashMap {
       this.buckets[bucket].append({ key, value });
     }
   }
+
+  get(key) {
+    let bucket = this.hash(key);
+    /* Below if statement first makes sure there is a linkedList in the bucket and then
+    checks if key is there. This is to avoid an error for using contains method on an
+    empty array*/
+    if (
+      this.buckets[bucket] !== undefined &&
+      this.buckets[bucket].contains(key)
+    ) {
+      const keyIndex = this.buckets[bucket].findIndex(key);
+      return this.buckets[bucket].at(keyIndex).value;
+    } else {
+      return null;
+    }
+  }
 }
+
+// const hashMap = new HashMap();
+// hashMap.set('apple', 'red');
+// hashMap.set('banana', 'yellow');
+// hashMap.set('carrot', 'orange');
+// hashMap.set('dog', 'brown');
+// hashMap.set('elephant', 'gray');
+// hashMap.set('frog', 'green');
+// hashMap.set('grape', 'purple');
+// hashMap.set('hat', 'black');
+// hashMap.set('ice cream', 'white');
+// hashMap.set('jacket', 'blue');
+// hashMap.set('kite', 'pink');
+// hashMap.set('lion', 'golden');
+// console.log(hashMap);
+// console.log(hashMap.buckets[12].head.nextNode);
+// console.log(hashMap.get('banana'));
+// console.log(hashMap.get('dog'));
+// console.log(hashMap.get('lion'));
+// console.log(hashMap.get('gopher'));
+// console.log(hashMap.get('frog'));
