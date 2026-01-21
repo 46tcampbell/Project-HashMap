@@ -68,6 +68,17 @@ export class HashMap {
       return false;
     }
   }
+
+  remove(key) {
+    if (this.has(key)) {
+      let bucket = this.hash(key);
+      const keyIndex = this.buckets[bucket].findIndex(key);
+      this.buckets[bucket].removeAt(keyIndex);
+      return true;
+    } else {
+      return false;
+    }
+  }
 }
 
 const hashMap = new HashMap();
@@ -95,3 +106,8 @@ console.log(hashMap.has('dog'));
 console.log(hashMap.has('lion'));
 console.log(hashMap.has('gopher'));
 console.log(hashMap.has('frog'));
+console.log(hashMap.remove('lion'));
+console.log(hashMap.buckets[12]);
+console.log(hashMap.buckets[12].head.nextNode);
+console.log(hashMap.has('lion'));
+console.log(hashMap.buckets.length);
