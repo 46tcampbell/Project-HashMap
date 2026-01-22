@@ -114,30 +114,16 @@ there as well */
     return array;
   }
 
-  // keys() {
-  //   let array = [];
-  //   for (let i = 0; i < this.buckets.length; i++) {
-  //     // this.buckets.forEach((bucket) =>
-  //     if (this.buckets[i] !== undefined) {
-  //       array.push(...this.buckets[i].keys());
-  //     }
-  //   }
-  //   return array;
-  // }
-
-  // keys() {
-  //   let array = [];
-  //   this.buckets.forEach((bucket) => {
-  //     array.push(...Object.values(bucket.head));
-  //   });
-  //   console.log(array);
-  //   const filteredArray = array.filter((item) => item !== null);
-  //   console.log(filteredArray);
-  //   const mappedArray = filteredArray.map((item) => {
-  //     return item.key;
-  //   });
-  //   console.log(mappedArray);
-  // }
+  entries() {
+    let array = [];
+    this.buckets.forEach((bucket) => {
+      array.push(...bucket.entries());
+    });
+    const mappedArray = array.map((item) => {
+      return [item.key, item.value];
+    });
+    return mappedArray;
+  }
 }
 
 const hashMap = new HashMap();
@@ -177,6 +163,7 @@ console.log(hashMap.buckets);
 console.log(hashMap.keys());
 console.log(hashMap.length());
 console.log(hashMap.values());
+console.log(hashMap.entries());
 
 // console.log(hashMap.hash('hat'));
 // console.log(hashMap.buckets[11].head.nextNode);

@@ -58,11 +58,27 @@ export class LinkedList {
     } else {
       let tempNode = this.head;
       while (tempNode.nextNode != null) {
-        // needed to add .key below for Project HashMap
+        // needed to add .value below for Project HashMap
         array.push(tempNode.value.value);
         tempNode = tempNode.nextNode;
       }
       array.push(tempNode.value.value);
+      return array;
+    }
+  }
+
+  // Added below function specifically for HashMap Keys method.
+  entries() {
+    let array = [];
+    if (this.head == null) {
+      return;
+    } else {
+      let tempNode = this.head;
+      while (tempNode.nextNode != null) {
+        array.push(tempNode.value);
+        tempNode = tempNode.nextNode;
+      }
+      array.push(tempNode.value);
       return array;
     }
   }
