@@ -33,6 +33,22 @@ export class LinkedList {
       return count;
     }
   }
+  // Added below function specifically for HashMap Keys method.
+  keys() {
+    let array = [];
+    if (this.head == null) {
+      return;
+    } else {
+      let tempNode = this.head;
+      while (tempNode.nextNode != null) {
+        // needed to add .key below for Project HashMap
+        array.push(tempNode.value.key);
+        tempNode = tempNode.nextNode;
+      }
+      array.push(tempNode.value.key);
+      return array;
+    }
+  }
 
   headFunc() {
     if (this.head == null) {

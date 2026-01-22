@@ -87,6 +87,46 @@ export class HashMap {
     });
     return count;
   }
+
+  clear() {
+    this.buckets = new Array(this.capacity);
+  }
+
+  /* Below method required a new method (keys()) in LinkedList 
+  class - added comments there as well */
+
+  keys() {
+    let array = [];
+    this.buckets.forEach((bucket) => {
+      array.push(...bucket.keys());
+    });
+    return array;
+  }
+
+  // keys() {
+  //   let array = [];
+  //   for (let i = 0; i < this.buckets.length; i++) {
+  //     // this.buckets.forEach((bucket) =>
+  //     if (this.buckets[i] !== undefined) {
+  //       array.push(...this.buckets[i].keys());
+  //     }
+  //   }
+  //   return array;
+  // }
+
+  // keys() {
+  //   let array = [];
+  //   this.buckets.forEach((bucket) => {
+  //     array.push(...Object.values(bucket.head));
+  //   });
+  //   console.log(array);
+  //   const filteredArray = array.filter((item) => item !== null);
+  //   console.log(filteredArray);
+  //   const mappedArray = filteredArray.map((item) => {
+  //     return item.key;
+  //   });
+  //   console.log(mappedArray);
+  // }
 }
 
 const hashMap = new HashMap();
@@ -119,4 +159,12 @@ console.log(hashMap.buckets[12]);
 console.log(hashMap.buckets[12].head.nextNode);
 console.log(hashMap.has('lion'));
 console.log(hashMap.buckets.length);
+// hashMap.clear();
+// console.log(hashMap.buckets);
+// console.log(hashMap.buckets.length);
+console.log(hashMap.buckets);
+console.log(hashMap.keys());
 console.log(hashMap.length());
+
+// console.log(hashMap.hash('hat'));
+// console.log(hashMap.buckets[11].head.nextNode);
