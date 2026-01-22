@@ -79,6 +79,14 @@ export class HashMap {
       return false;
     }
   }
+
+  length() {
+    let count = 0;
+    this.buckets.forEach((bucket) => {
+      count += bucket.size();
+    });
+    return count;
+  }
 }
 
 const hashMap = new HashMap();
@@ -111,3 +119,4 @@ console.log(hashMap.buckets[12]);
 console.log(hashMap.buckets[12].head.nextNode);
 console.log(hashMap.has('lion'));
 console.log(hashMap.buckets.length);
+console.log(hashMap.length());
