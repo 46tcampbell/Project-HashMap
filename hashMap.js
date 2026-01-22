@@ -37,7 +37,7 @@ export class HashMap {
       this.buckets[bucket].append({ key, value });
     }
 
-    if (this.length() >= this.loadFactor * this.capacity) {
+    if (this.length() > this.loadFactor * this.capacity) {
       this.grow();
     }
   }
@@ -102,7 +102,11 @@ export class HashMap {
   keys() {
     let array = [];
     this.buckets.forEach((bucket) => {
-      array.push(...bucket.keys());
+      /* Below if statement is needed to check if there is no LinkedList as well as no
+      empty LinkedList. This arises if the only key under a LinkedList is removed*/
+      if (bucket !== undefined && bucket.head !== null) {
+        array.push(...bucket.keys());
+      }
     });
     return array;
   }
@@ -113,7 +117,9 @@ there as well */
   values() {
     let array = [];
     this.buckets.forEach((bucket) => {
-      array.push(...bucket.values());
+      if (bucket !== undefined && bucket.head !== null) {
+        array.push(...bucket.values());
+      }
     });
     return array;
   }
@@ -121,7 +127,9 @@ there as well */
   entries() {
     let array = [];
     this.buckets.forEach((bucket) => {
-      array.push(...bucket.entries());
+      if (bucket !== undefined && bucket.head !== null) {
+        array.push(...bucket.entries());
+      }
     });
     const mappedArray = array.map((item) => {
       return [item.key, item.value];
@@ -131,77 +139,80 @@ there as well */
 
   grow() {
     const currentEntries = this.entries();
-    console.log('Current Entries Below:');
-    console.log(currentEntries);
+    // console.log('Current Entries Below:');
+    // console.log(currentEntries);
     this.capacity = this.capacity * 2;
-    console.log(`Capacity: ${this.capacity}`);
+    // console.log(`Capacity: ${this.capacity}`);
     this.clear();
-    console.log(this.buckets);
+    // console.log(this.buckets);
     currentEntries.forEach((array) => {
       this.set(array[0], array[1]);
     });
-    console.log(this.buckets);
+    // console.log(this.buckets);
   }
 }
 
-const hashMap = new HashMap();
-hashMap.set('apple', 'red');
-hashMap.set('banana', 'yellow');
-hashMap.set('carrot', 'orange');
-hashMap.set('dog', 'brown');
-hashMap.set('elephant', 'gray');
-hashMap.set('frog', 'green');
-hashMap.set('grape', 'purple');
-hashMap.set('hat', 'black');
-hashMap.set('ice cream', 'white');
-hashMap.set('jacket', 'blue');
-hashMap.set('kite', 'pink');
-// hashMap.set('lion', 'golden');
-console.log(hashMap);
-console.log(hashMap.buckets[12].head.nextNode);
-console.log(hashMap.get('banana'));
-console.log(hashMap.get('dog'));
-console.log(hashMap.get('lion'));
-console.log(hashMap.get('gopher'));
-console.log(hashMap.get('frog'));
-console.log(hashMap.has('banana'));
-console.log(hashMap.has('dog'));
-console.log(hashMap.has('lion'));
-console.log(hashMap.has('gopher'));
-console.log(hashMap.has('frog'));
-// console.log(hashMap.remove('lion'));
-console.log(hashMap.buckets[12]);
-console.log(hashMap.buckets[12].head.nextNode);
+// const hashMap = new HashMap();
+// hashMap.set('apple', 'red');
+// hashMap.set('banana', 'yellow');
+// hashMap.set('carrot', 'orange');
+// hashMap.set('dog', 'brown');
+// hashMap.set('elephant', 'gray');
+// hashMap.set('frog', 'green');
+// hashMap.set('grape', 'purple');
+// hashMap.set('hat', 'black');
+// hashMap.set('ice cream', 'white');
+// hashMap.set('jacket', 'blue');
+// hashMap.set('kite', 'pink');
+// // hashMap.set('lion', 'golden');
+// console.log(hashMap);
+// console.log(hashMap.buckets[12].head.nextNode);
+// console.log(hashMap.get('banana'));
+// console.log(hashMap.get('dog'));
+// console.log(hashMap.get('lion'));
+// console.log(hashMap.get('gopher'));
+// console.log(hashMap.get('frog'));
+// console.log(hashMap.has('banana'));
+// console.log(hashMap.has('dog'));
 // console.log(hashMap.has('lion'));
-console.log(hashMap.buckets.length);
-// hashMap.clear();
-// console.log(hashMap.buckets);
+// console.log(hashMap.has('gopher'));
+// console.log(hashMap.has('frog'));
+// // console.log(hashMap.remove('lion'));
+// console.log(hashMap.buckets[12]);
+// console.log(hashMap.buckets[12].head.nextNode);
+// // console.log(hashMap.has('lion'));
 // console.log(hashMap.buckets.length);
-console.log(hashMap.buckets);
-console.log(hashMap.keys());
-console.log(hashMap.length());
-console.log(hashMap.values());
-console.log(hashMap.entries());
+// // hashMap.clear();
+// // console.log(hashMap.buckets);
+// // console.log(hashMap.buckets.length);
+// console.log(hashMap.buckets);
+// console.log(hashMap.keys());
+// console.log(hashMap.length());
+// console.log(hashMap.values());
+// console.log(hashMap.entries());
 
-// console.log(hashMap.hash('hat'));
-// console.log(hashMap.buckets[11].head.nextNode);
-hashMap.set('fuck', 'you');
-hashMap.set('fuck2', 'you2');
-console.log(hashMap.length());
-hashMap.set('fuck3', 'you3');
-console.log(hashMap.length());
-console.log(hashMap.entries());
-hashMap.set('apple1', 'red');
-hashMap.set('banana1', 'yellow');
-hashMap.set('carrot1', 'orange');
-hashMap.set('dog1', 'brown');
-hashMap.set('elephant1', 'gray');
-hashMap.set('frog1', 'green');
-hashMap.set('grape1', 'purple');
-hashMap.set('hat1', 'black');
-hashMap.set('ice cream1', 'white');
-hashMap.set('jacket1', 'blue');
-hashMap.set('kite1', 'pink');
-console.log(hashMap.length());
+// // console.log(hashMap.hash('hat'));
+// // console.log(hashMap.buckets[11].head.nextNode);
+// hashMap.set('fuck', 'you');
+// hashMap.set('fuck2', 'you2');
+// console.log(hashMap.length());
+// hashMap.set('fuck3', 'you3');
+// console.log(hashMap.length());
+// console.log(hashMap.entries());
+// hashMap.set('apple1', 'red');
+// hashMap.set('banana1', 'yellow');
+// hashMap.set('carrot1', 'orange');
+// hashMap.set('dog1', 'brown');
+// hashMap.set('elephant1', 'gray');
+// hashMap.set('frog1', 'green');
+// hashMap.set('grape1', 'purple');
+// hashMap.set('hat1', 'black');
+// hashMap.set('ice cream1', 'white');
+// hashMap.set('jacket1', 'blue');
+// hashMap.set('kite1', 'pink');
+// console.log(hashMap.length());
+// console.log(hashMap.keys());
+// console.log(hashMap.values());
+// console.log(hashMap.entries());
 
 // hashMap.set('fuck2', 'you');
