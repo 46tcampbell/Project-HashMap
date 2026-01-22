@@ -103,6 +103,17 @@ export class HashMap {
     return array;
   }
 
+  /* Below method is esstentially the same as above keys, but for values.
+It also required a new method (values()) in LinkedList class - added comments 
+there as well */
+  values() {
+    let array = [];
+    this.buckets.forEach((bucket) => {
+      array.push(...bucket.values());
+    });
+    return array;
+  }
+
   // keys() {
   //   let array = [];
   //   for (let i = 0; i < this.buckets.length; i++) {
@@ -154,10 +165,10 @@ console.log(hashMap.has('dog'));
 console.log(hashMap.has('lion'));
 console.log(hashMap.has('gopher'));
 console.log(hashMap.has('frog'));
-console.log(hashMap.remove('lion'));
+// console.log(hashMap.remove('lion'));
 console.log(hashMap.buckets[12]);
 console.log(hashMap.buckets[12].head.nextNode);
-console.log(hashMap.has('lion'));
+// console.log(hashMap.has('lion'));
 console.log(hashMap.buckets.length);
 // hashMap.clear();
 // console.log(hashMap.buckets);
@@ -165,6 +176,7 @@ console.log(hashMap.buckets.length);
 console.log(hashMap.buckets);
 console.log(hashMap.keys());
 console.log(hashMap.length());
+console.log(hashMap.values());
 
 // console.log(hashMap.hash('hat'));
 // console.log(hashMap.buckets[11].head.nextNode);
